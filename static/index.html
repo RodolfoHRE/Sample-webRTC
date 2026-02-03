@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📺 WebRTC Live - Transmisión en Vivo</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <meta name="theme-color" content="#007AFF">
+    <meta name="description" content="Transmisión WebRTC en vivo - Modelo 1 Broadcaster + N Viewers">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Compact top navbar for role selection -->
+        <header class="top-nav">
+            <div class="nav-inner">
+                <h1 class="brand">📺 WebRTC Live</h1>
+                <nav class="nav-actions">
+                    <button id="broadcaster-btn" class="nav-btn">Broadcaster</button>
+                    <button id="viewer-btn" class="nav-btn">Viewer</button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Panel del Broadcaster -->
+        <div id="broadcaster-panel" class="panel hidden">
+            <h2>🎙️ Broadcast Panel</h2>
+            
+            <div class="controls-section">
+                <div class="camera-selector">
+                    <label for="camera-select">Camera:</label>
+                    <select id="camera-select"></select>
+                </div>
+                <button id="start-broadcast">Start Broadcast 🔴</button>
+            </div>
+
+            <div class="video-section">
+                <div class="video-wrapper large">
+                    <video id="localVideo" autoplay muted playsinline></video>
+                    <div class="video-label">📹 Your Video</div>
+                    <div class="stats-icon" aria-label="stats" tabindex="0">ℹ️
+                        <div class="stats-tooltip">
+                            <h4>📊 Statistics</h4>
+                            <div id="broadcaster-stats">
+                                <p>Status: <span id="broadcaster-state">Waiting...</span></p>
+                                <p>Viewers: <span id="viewer-count">0</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="back-to-role" class="back-btn">← Change Role</button>
+        </div>
+
+        <!-- Panel del Viewer -->
+        <div id="viewer-panel" class="panel hidden">
+            <h2>👁️ Viewer Panel</h2>
+            
+            <div class="controls-section">
+                <button id="connect-stream">Connect to Stream 📡</button>
+            </div>
+
+            <div class="video-section">
+                <div class="video-wrapper large">
+                    <video id="remoteVideo" autoplay playsinline></video>
+                    <div class="video-label" id="stream-label">📺 Live Stream</div>
+                    <div class="stats-icon" aria-label="stats" tabindex="0">ℹ️
+                        <div class="stats-tooltip">
+                            <h4>📊 Statistics</h4>
+                            <div id="viewer-stats">
+                                <p>Status: <span id="viewer-state">Waiting...</span></p>
+                                <p>Connection: <span id="connection-quality">---</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="back-to-role-viewer" class="back-btn">← Change Role</button>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

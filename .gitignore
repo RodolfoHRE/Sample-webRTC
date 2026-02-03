@@ -1,0 +1,7 @@
+*.pem
+__pycache__
+venv
+.env
+.DS_Store
+recordings
+.DS_Store
