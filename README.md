@@ -35,6 +35,7 @@ conda activate env
 2. Install dependencies:
 
 ```bash
+conda install -c conda-forge ffmpeg av
 pip install -r requirements.txt
 ```
 
